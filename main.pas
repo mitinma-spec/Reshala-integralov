@@ -124,32 +124,32 @@ begin
       3:begin
         if (predfl = True) and (ychasfl = True) then
           begin
-          if (a >= korenx) then
-          begin
-          Simpson(a, b, n, integralichSim);
-          Pervoobraz(a, b, integralichPervo);
-          integrfl := True;
-          writeln('Точное значение интеграла = ', integralichPervo);
-          writeln('Значение интеграла по методу Симпсона = ', integralichSim:0:12);
-          end;
+            if (a >= korenx) then
+              begin
+              Simpson(a, b, n, integralichSim);
+              Pervoobraz(a, b, integralichPervo);
+              integrfl := True;
+              writeln('Точное значение интеграла = ', integralichPervo);
+              writeln('Значение интеграла по методу Симпсона = ', integralichSim:0:12);
+              end;
           if (a < korenx) and (korenx < b) then
-          begin
-          writeln('Нижний предел ниже оси Ox, поэтому он заменён на корень');
-          a := korenx;
-          Simpson(a, b, n, integralichSim);
-          Pervoobraz(a, b, integralichPervo);
-          integrfl := True;
-          writeln('Точное значение интеграла = ', integralichPervo);
-          writeln('Значение интеграла по методу Симпсона = ', integralichSim);
-          end;       
+            begin
+            writeln('Нижний предел ниже оси Ox, поэтому он заменён на корень');
+            a := korenx;
+            Simpson(a, b, n, integralichSim);
+            Pervoobraz(a, b, integralichPervo);
+            integrfl := True;
+            writeln('Точное значение интеграла = ', integralichPervo);
+            writeln('Значение интеграла по методу Симпсона = ', integralichSim);
+            end;       
           if (b <= korenx) then
-          begin
-          integralichSim := 0;
-          integralichPervo := 0;
-          writeln('Так как вы ввели предел b меньше корня уравнения, то интеграл равен ', integralichPervo);
-          writeln('Введите новые пределы интегрирования');
-          integrfl := False;
-          end;
+            begin
+            integralichSim := 0;
+            integralichPervo := 0;
+            writeln('Так как вы ввели предел b меньше корня уравнения, то интеграл равен ', integralichPervo);
+            writeln('Введите новые пределы интегрирования');
+            integrfl := False;
+            end;
           end;
         if (predfl = False) and (ychasfl = True) then
           writeln('Заполните пределы интеграла');
